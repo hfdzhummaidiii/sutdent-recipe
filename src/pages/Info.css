@@ -1,0 +1,139 @@
+.info-page-wrapper {
+  height: 100vh;
+  width: 100%;
+  background-color: #FFFDFD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  overflow: hidden;
+  position: relative;
+}
+
+.info-split-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1300px;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .info-split-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+  }
+}
+
+.info-title-side {
+  flex: 1;
+}
+
+.info-title-side h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-style: italic;
+  color: #3D2B2B;
+  line-height: 0.9;
+  position: relative;
+}
+
+.info-title-side h1 span {
+  display: block;
+  font-size: 0.4em;
+  color: #C89090;
+  margin-top: 10px;
+}
+
+.info-box-side {
+  flex: 1.2;
+}
+
+.reminder-card-onepage {
+  background: white;
+  padding: 40px;
+  border-radius: 40px;
+  box-shadow: 0 40px 80px -20px rgba(200, 144, 144, 0.1);
+  border: 1px solid rgba(200, 144, 144, 0.15);
+  position: relative;
+}
+
+.reminder-card-onepage .header {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: #3D2B2B;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.reminder-card-onepage .header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(200, 144, 144, 0.3);
+}
+
+.reminder-card-onepage .body-text {
+  font-size: clamp(13px, 1.5vw, 15px);
+  line-height: 1.8;
+  color: rgba(61, 43, 43, 0.7);
+  font-weight: 500;
+  text-align: justify;
+  margin-bottom: 30px;
+}
+
+.reminder-card-onepage .footer-note {
+  font-size: 13px;
+  color: #C89090;
+  font-weight: 700;
+  font-style: italic;
+  border-top: 1px solid rgba(200, 144, 144, 0.2);
+  padding-top: 20px;
+}
+
+/* Ornaments */
+.ornament-onepage {
+  position: absolute;
+  color: #C89090;
+  opacity: 0.4;
+  z-index: 5;
+  animation: float-onepage 6s ease-in-out infinite;
+}
+
+@keyframes float-onepage {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+@media (max-width: 1024px) {
+ 
+  .info-split-content, .about-wrapper {
+    flex-direction: column !important;
+    height: auto;
+    padding-top: 120px; 
+    padding-bottom: 50px;
+    gap: 40px;
+  }
+
+  .info-page-wrapper, .about-container {
+    height: auto; 
+    overflow-y: auto;
+  }
+
+  .info-title-side h1, .about-luxury-title h1 {
+    font-size: 3.5rem;
+    text-align: center;
+  }
+
+  .reminder-card-onepage, .bio-gila {
+    padding: 25px;
+    font-size: 14px;
+  }
+}

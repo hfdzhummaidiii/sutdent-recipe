@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-pink: #FADCD9;
+  --color-brand-rose: #C89090;
+  --color-brand-cream: #FFFDFD;
+  --color-brand-ink: #3D2B2B;
+  --color-brand-muted: #EAD5D5;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: 'Instrument Serif', serif;
+}
+
+@keyframes float-bubble {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(-10px) translateX(-10px); }
+}
+
+.animate-bubble {
+  animation: float-bubble 8s ease-in-out infinite;
+}
+
+.blob-shape {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+@layer components {
+  .nav-glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white shadow-2xl shadow-brand-rose/10;
+  }
+}
+
+@media (max-width: 768px) {
+  .animate-bubble {
+    display: none; 
+  }
+  
+  h1 {
+    line-height: 1.1 !important; 
+  }
+}
